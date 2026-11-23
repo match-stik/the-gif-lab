@@ -164,7 +164,7 @@ export function CutoutApp({ themeConfig, themeMode, active = true }: CutoutAppPr
   panRef.current = pan;
 
   const [preset, setPreset] = useState('sticker');
-  const [format, setFormat] = useState<'png' | 'webp'>('png');
+  const [format, setFormat] = useState<'png' | 'webp' | 'gif'>('png');
   const [result, setResult] = useState<ExportResult | null>(null);
 
   // BATCH. Her ask: pick a set that share a background, key them all in one pass,
@@ -1764,14 +1764,14 @@ export function CutoutApp({ themeConfig, themeMode, active = true }: CutoutAppPr
           </div>
 
           <div className="mt-2 flex gap-1.5">
-            {(['png', 'webp'] as const).map((f) => (
+            {(['png', 'webp', 'gif'] as const).map((f) => (
               <button
                 key={f}
                 onClick={() => setFormat(f)}
                 className={cn('flex-1 rounded-xl border px-2 py-1.5 text-xs', colors.panelBorder, colors.textMain)}
                 style={format === f ? { borderColor: colors.accent } : undefined}
               >
-                {f === 'png' ? 'PNG (Discord)' : 'WebP (smaller)'}
+                {f === 'png' ? 'PNG (Discord)' : f === 'webp' ? 'WebP (smaller)' : 'GIF (hard edge)'}
               </button>
             ))}
           </div>
